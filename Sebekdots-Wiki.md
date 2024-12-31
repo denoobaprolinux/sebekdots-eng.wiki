@@ -1,67 +1,67 @@
-# Instrucciones para instalar Sebekdots
+# Instructions to install Sebekdots
 
-Como no he creado un programa/script para instalar los dotfiles, he creado este tutorial paso a paso, ya probado en mi repositorio en español, para que puedas instalar estos dotfiles con éxito.
+Since I haven't created a program/script to install the dotfiles, I've created this step-by-step tutorial, proven already in my Spanish repository, so you'll be able to install this dotfiles successfully.
 
-## Pasos:
+## Steps:
 
-### 1. Instalar cmake para poder instalar Yay
+### 1. Install cmake to be able to install Yay
 
-`sudo pacman -S cmake`
+sudo pacman -S cmake
 
-### 2. Instalar Yay
+### 2. Install Yay
 
-**Alternativa 1 (usé esta):**
+**Alternative 1 (I used this one):**
 
-`sudo pacman -S --needed git base-devel `
+sudo pacman -S --needed git base-devel 
 
-`git clone https://aur.archlinux.org/yay.git `
+git clone https://aur.archlinux.org/yay.git 
 
-`cd yay makepkg -si`
+cd yay makepkg -si
 
-**Alternativa 2:**
+**Alternative 2:**
 
-`sudo pacman -S --needed git base-devel `
+sudo pacman -S --needed git base-devel 
 
-`git clone https://aur.archlinux.org/yay-bin.git `
+git clone https://aur.archlinux.org/yay-bin.git 
 
-`cd yay-bin `
+cd yay-bin 
 
-`makepkg -si`
+makepkg -si
 
-### 3. Instalar Chaotic-AUR (sitio web https://aur.chaotic.cx/):
+### 3. Install Chaotic-AUR (website https://aur.chaotic.cx/):
 
-`sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com `
+sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com 
 
-`sudo pacman-key --lsign-key 3056513887B78AEB `
+sudo pacman-key --lsign-key 3056513887B78AEB 
 
-`sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'`
+sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'
 
-`sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'`
+sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
 
-### 4. Añadir el repositorio a /etc/pacman.conf:
+### 4. Add the repository to /etc/pacman.conf:
 
-**[chaotic-aur]**  
+**[chaotic-aur] **
 **Include = /etc/pacman.d/chaotic-mirrorlist**
 
-### 5. Clonar Sebekdots:
+### 5. Clone Sebekdots:
 
-`git clone https://github.com/denoobaprolinux/sebekdots-eng.git`
+git clone https://github.com/denoobaprolinux/sebekdots-eng.git
 
-### 6. Instalar dependencias:
+### 6. Install Dependencies:
 
-**Usando Pacman:**
+**Using Pacman:**
 
-`sudo pacman -S nwg-clipman cliphist hyprpaper waybar nwg-look nwg-menu nwg-drawer rofi-wayland swww grim swappy slurp network-manager-applet pacman-contrib trizen blueman kooha udiskie python-pywal yad yay -S hyprlock swayosd-git swaync-git`
+sudo pacman -S nwg-clipman cliphist hyprpaper waybar nwg-look nwg-menu nwg-drawer rofi-wayland swww grim swappy slurp network-manager-applet pacman-contrib trizen blueman kooha udiskie python-pywal yad yay -S hyprlock swayosd-git swaync-git
 
-Instalar waypaper usando pipx (recomendado - requiere pipx):
+Install waypaper using pipx (recommended - requires pipx):
 
-`pipx install waypaper`
+pipx install waypaper
 
-También puedes instalar waypaper usando yay:
+You also can install waypaper using yay:
 
-`yay -S waypaper`
+yay -S waypaper
 
-Hyprpaper necesitará tener instaladas estas dependencias:
+Hyprpaper will need to have installed this dependencies:
 
     wayland
     wayland-protocols
@@ -78,68 +78,68 @@ Hyprpaper necesitará tener instaladas estas dependencias:
     hyprwayland-scanner
     hyprgraphics
 
-Si no deseas usar Hyprpaper y prefieres usar swww como motor de fondo de pantalla, puedes omitir la instalación de esas dependencias, pero es probable que la mayoría ya estén en tu sistema al haber instalado Hyprland (guiño, guiño).
+If you don't want to use Hyprpaper and just use swww as a wallpaper engine, you can skip the installation of those dependencies, but the chances are that most of them are in your system already when you installed Hyprland (wink, wink)
 
-**Compilar Eww:**
+**Building Eww:**
 
-[Sigue este tutorial](https://elkowar.github.io/eww/)
+[Follow this tutorial](https://elkowar.github.io/eww/)
 
-_**(puede tomar algo de tiempo compilar, sé paciente)**_
+_**(might take some time to build, be patient)**_
 
-### 7. Habilitar plugins en Hyprland y activar hyprexpo:
+### 7. Enable plugins in Hyprland and activate hyprexpo:
 
-`sudo pacman -S cpio meson `
+sudo pacman -S cpio meson 
 
-`hyprpm update `
+hyprpm update 
 
-`hyprpm add https://github.com/hyprwm/hyprland-plugins `
+hyprpm add https://github.com/hyprwm/hyprland-plugins 
 
-`hyprpm enable hyprexpo`
+hyprpm enable hyprexpo
 
-### 8. Crear la carpeta /home/user/Images/Wallpapers y colocar un fondo de pantalla allí.
+### 8. Create the folder /home/user/Images/Wallpapers and place a wallpaper there.
 
-**- Mientras estás en la carpeta home en una terminal:**
+**- While on home folder in a terminal:**
 
-`cd Images`
+cd Images
 
-`mkdir Wallpapers`
+mkdir Wallpapers
 
-Por supuesto, puedes crearla usando tu explorador de archivos favorito.
+Of course, you can create that using your favorite file explorer.
 
-### 9. Descomprimir los archivos "neuropolitical.zip", "Monofur.zip" y "fast_hand.zip", luego cortar/copiar su contenido a la carpeta "fonts" (créala en /home/user/.local/share).
+### 9. Unzip the files "neuropolitical.zip", "Monofur.zip", and "fast_hand.zip", then cut/copy their contents into the "fonts" folder (create it under /home/user/.local/share)
 
-### 10. Ve a una terminal e instala las fuentes con el siguiente comando:
+### 10. Go to a terminal and install the fonts with the following command:
 
-`fc-cache -f -v`
+fc-cache -f -v
 
-### 11. Copia las carpetas eww, hypr, kitty, nwg-panel, nwg-drawer, rofi, sncabajo, sncabajocentro, sncarriba, sncarribacentro, sncizq, wal y waybar de /donde/clonaste/Sebekdots a /home/user/.config.
+### 11. Copy the folders eww, hypr, kitty, nwg-panel, nwg-drawer, rofi, sncdown, sncdowncenter, sncup, sncupcenter, sncleft, wal, and waybar from /where/you/cloned/Sebekdots to /home/user/.config
 
-### 12. Abre una terminal y ve a la carpeta /home/user/.config/waybar y da permisos de ejecución a todos los scripts allí con el siguiente comando:
+### 12. Open a terminal and go to the folder /home/user/.config/waybar and give execution permissions to all scripts there with the following command:
 
-`chmod +x *.sh`
+chmod +x *.sh
 
-### 13. Luego ve a la carpeta "themes" dentro de la ruta anterior y da permisos de ejecución a themeswitcher.sh:
+### 13. Then go to the "themes" folder within the previous path and give execution permissions to themeswitcher.sh:
 
-`chmod +x *.sh`
+chmod +x *.sh
 
-### 14. También debes dar permisos de ejecución a los scripts en la carpeta /home/user/.config/hypr:
+### 14. You must also give execution permissions to the scripts in the /home/user/.config/hypr folder:
 
-`chmod +x *.sh`
+chmod +x *.sh
 
-### 15. Ejecuta waypaper en una terminal y selecciona el fondo de pantalla que deseas.
+### 15. Execute waypaper in a terminal and choose the wallpaper you want.
 
-### 16. Presiona la combinación de teclas Super + Shift + Q para cargar la Waybar predeterminada (Clásica - Inferior).
+### 16. Press the keybinding Super + Shift + Q to load the default Waybar (Classic - Bottom)
 
-### 17. Usa el botón de cambio de tema de Waybar para seleccionar otro tema y aplicar los cambios al sistema.
+### 17. Use the Waybar Theme Switch button to select another theme and apply the changes to the system
 
-### 18. Descomprime el archivo "candy-icons.tar.xz" y, después de descomprimir, copia su contenido a la carpeta /home/user/.icons (créala si no la tienes).
+### 18. Unzip the file "candy-icons.tar.xz" and after unzipping, copy its contents to the /home/user/.icons folder (create it if you don’t have it)
 
-### 19. Abre la configuración de GTK y selecciona tu paquete de iconos.
+### 19. Open GTK Settings and select your icon pack
 
-### 20. Para que los indicadores en pantalla funcionen, debes habilitar el servicio. Para hacerlo, ejecuta en una terminal:
+### 20. To make the on-screen indicators work, you must enable the service. To do so, run in a terminal:
 
-`sudo systemctl enable --now swayosd-libinput-backend.service`
+sudo systemctl enable --now swayosd-libinput-backend.service
 
-### 21. Si necesitas ver la lista de atajos de teclado de Sebekdots, accede a la pantalla de ayuda presionando Super + A (muy útil).
+### 21. If you need to see the list of Sebekdots keyboard shortcuts, access the help screen by pressing Super + A (Very useful).
 
-## ¡DISFRUTA TUS DOTFILES!
+## ENJOY YOUR DOTFILES!
