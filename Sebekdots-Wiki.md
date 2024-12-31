@@ -4,13 +4,13 @@ Since I haven't created a program/script to install the dotfiles, I've created t
 
 ## Steps:
 
-1. Install cmake to be able to install Yay
+### 1. Install cmake to be able to install Yay
 
 `sudo pacman -S cmake`
 
-2. Install Yay
+### 2. Install Yay
 
-### Alternative 1 (I used this one):
+**Alternative 1 (I used this one):**
 
 `sudo pacman -S --needed git base-devel `
 
@@ -18,7 +18,7 @@ Since I haven't created a program/script to install the dotfiles, I've created t
 
 `cd yay makepkg -si`
 
-### Alternative 2:
+**Alternative 2:**
 
 `sudo pacman -S --needed git base-devel `
 
@@ -28,7 +28,7 @@ Since I haven't created a program/script to install the dotfiles, I've created t
 
 `makepkg -si`
 
-3. Install Chaotic-AUR (website https://aur.chaotic.cx/):
+### 3. Install Chaotic-AUR (website https://aur.chaotic.cx/):
 
 `sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com `
 
@@ -38,16 +38,16 @@ Since I haven't created a program/script to install the dotfiles, I've created t
 
 `sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'`
 
-4. Add the repository to /etc/pacman.conf:
+### 4. Add the repository to /etc/pacman.conf:
 
 **[chaotic-aur] **
 **Include = /etc/pacman.d/chaotic-mirrorlist**
 
-5. Clone Sebekdots:
+### 5. Clone Sebekdots:
 
 `git clone https://github.com/andrewsebek/sebekdots-eng.git`
 
-6. Install Dependencies:
+### 6. Install Dependencies:
 
 **Using Pacman:**
 
@@ -78,7 +78,7 @@ If you don't want to use Hyprpaper and just use swww as a wallpaper engine, you 
 
 _**(might take some time to build, be patient)**_
 
-7. Enable plugins in Hyprland and activate hyprexpo:
+### 7. Enable plugins in Hyprland and activate hyprexpo:
 
 `sudo pacman -S cpio meson `
 
@@ -88,7 +88,7 @@ _**(might take some time to build, be patient)**_
 
 `hyprpm enable hyprexpo`
 
-8. Create the folder /home/user/Images/Wallpapers and place a wallpaper there.
+### 8. Create the folder /home/user/Images/Wallpapers and place a wallpaper there.
 
 **- While on home folder in a terminal:**
 
@@ -98,40 +98,40 @@ _**(might take some time to build, be patient)**_
 
 Of course, you can create that using your favorite file explorer.
 
-9. Unzip the files "neuropolitical.zip", "Monofur.zip", and "fast_hand.zip", then cut/copy their contents into the "fonts" folder (create it under /home/user/.local/share)
+### 9. Unzip the files "neuropolitical.zip", "Monofur.zip", and "fast_hand.zip", then cut/copy their contents into the "fonts" folder (create it under /home/user/.local/share)
 
-10. Go to a terminal and install the fonts with the following command:
+### 10. Go to a terminal and install the fonts with the following command:
 
 fc-cache -f -v
 
-11. Copy the folders eww, hypr, kitty, nwg-panel, nwg-drawer, rofi, sncdown, sncdowncenter, sncup, sncupcenter, sncleft, wal, and waybar from /where/you/cloned/Sebekdots to /home/user/.config
+### 11. Copy the folders eww, hypr, kitty, nwg-panel, nwg-drawer, rofi, sncdown, sncdowncenter, sncup, sncupcenter, sncleft, wal, and waybar from /where/you/cloned/Sebekdots to /home/user/.config
 
-12. Open a terminal and go to the folder /home/user/.config/waybar and give execution permissions to all scripts there with the following command:
-
-`chmod +x *.sh`
-
-13. Then go to the "themes" folder within the previous path and give execution permissions to themeswitcher.sh:
+### 12. Open a terminal and go to the folder /home/user/.config/waybar and give execution permissions to all scripts there with the following command:
 
 `chmod +x *.sh`
 
-14. You must also give execution permissions to the scripts in the /home/user/.config/hypr folder:
+### 13. Then go to the "themes" folder within the previous path and give execution permissions to themeswitcher.sh:
 
 `chmod +x *.sh`
 
-15. Execute waypaper in a terminal and choose the wallpaper you want.
+### 14. You must also give execution permissions to the scripts in the /home/user/.config/hypr folder:
 
-16. Press the keybinding Super + Shift + Q to load the default Waybar (Classic - Bottom)
+`chmod +x *.sh`
 
-17. Use the Waybar Theme Switch button to select another theme and apply the changes to the system
+### 15. Execute waypaper in a terminal and choose the wallpaper you want.
 
-18. Unzip the file "candy-icons.tar.xz" and after unzipping, copy its contents to the /home/user/.icons folder (create it if you don’t have it)
+### 16. Press the keybinding Super + Shift + Q to load the default Waybar (Classic - Bottom)
 
-19. Open GTK Settings and select your icon pack
+### 17. Use the Waybar Theme Switch button to select another theme and apply the changes to the system
 
-20. To make the on-screen indicators work, you must enable the service. To do so, run in a terminal:
+### 18. Unzip the file "candy-icons.tar.xz" and after unzipping, copy its contents to the /home/user/.icons folder (create it if you don’t have it)
+
+### 19. Open GTK Settings and select your icon pack
+
+### 20. To make the on-screen indicators work, you must enable the service. To do so, run in a terminal:
 
 `sudo systemctl enable --now swayosd-libinput-backend.service`
 
-21. If you need to see the list of Sebekdots keyboard shortcuts, access the help screen by pressing Super + A (Very useful).
+### 21. If you need to see the list of Sebekdots keyboard shortcuts, access the help screen by pressing Super + A (Very useful).
 
-ENJOY YOUR DOTFILES!
+## ENJOY YOUR DOTFILES!
