@@ -53,6 +53,14 @@ Since I haven't created a program/script to install the dotfiles, I've created t
 
 `sudo pacman -S nwg-clipman cliphist hyprpaper waybar nwg-look nwg-menu nwg-drawer rofi-wayland swww grim swappy slurp network-manager-applet pacman-contrib trizen blueman kooha udiskie python-pywal yad yay -S hyprlock swayosd-git swaync-git`
 
+Install waypaper using pipx (recommended - requires pipx):
+
+`pipx install waypaper`
+
+You also can install waypaper using yay:
+
+`yay -S waypaper`
+
 Hyprpaper will need to have installed this dependencies:
 
     wayland
