@@ -45,7 +45,7 @@ Since I haven't created a program/script to install the dotfiles, I've created t
 
 ### 5. Clone Sebekdots:
 
-`git clone https://github.com/andrewsebek/sebekdots-eng.git`
+`git clone https://github.com/denoobaprolinux/sebekdots-eng.git`
 
 ### 6. Install Dependencies:
 
